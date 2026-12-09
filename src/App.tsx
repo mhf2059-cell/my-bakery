@@ -819,7 +819,7 @@ function Materials({
                   <button className="chip" onClick={() => onEdit(m)}>Edit</button>
                 </div>
                 <div className="list-foot">
-                  <span>Last price: {cost ? `${fmt(cost)} / ${UNIT_LABEL[m.unit]}` : '—'}</span>
+                  <span>Last price: {cost ? `${money(cost)} / ${UNIT_LABEL[m.unit]}` : '—'}</span>
                   <span className={low ? 'warn' : 'ok'}>{low ? 'Low stock' : 'OK'}</span>
                 </div>
               </div>
@@ -894,7 +894,7 @@ function Purchases({ data, onNew, onDelete }: { data: AppData; onNew: () => void
                   <div className="muted">{dateFmt(p.date)} {p.supplier ? `· ${p.supplier}` : ''}</div>
                   <div className="list-meta">
                     <span>{qty(p.qty)} {m ? UNIT_LABEL[m.unit] : ''}</span>
-                    <span>{p.unitCost ? `${fmt(p.unitCost)} / ${m ? UNIT_LABEL[m.unit] : ''}` : ''}</span>
+                    <span>{p.unitCost ? `${money(p.unitCost)} / ${m ? UNIT_LABEL[m.unit] : ''}` : ''}</span>
                   </div>
                   {p.note && <div className="note">{p.note}</div>}
                 </div>
