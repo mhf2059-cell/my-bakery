@@ -449,7 +449,7 @@ export default function App() {
             <span className="install-icon">📲</span>
             <div>
               <strong>Install on this iPhone</strong>
-              <p>Tap <b>Share</b> at the bottom of Safari, then <b>Add to Home Screen</b>. It opens like a normal app and keeps your data on the phone.</p>
+              <p>In Safari, tap <b>Share</b> at the bottom, then <b>Add to Home Screen</b>. If this opened inside WhatsApp, tap <b>•••</b> and choose <b>Open in Safari</b> first. The app then works offline.</p>
             </div>
             <button
               className="icon-btn"
