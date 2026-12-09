@@ -157,6 +157,12 @@ const monthLabel = (month: string): string => {
   const d = new Date(`${month}-01T12:00:00`)
   return Number.isNaN(d.getTime()) ? month : d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
 }
+const shiftMonth = (month: string, delta: number): string => {
+  const d = new Date(`${month}-01T12:00:00`)
+  if (Number.isNaN(d.getTime())) return month
+  d.setMonth(d.getMonth() + delta)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}
 
 function dimensionOf(unit: Unit): 'mass' | 'volume' | 'count' {
   if (MASS[unit]) return 'mass'
@@ -1324,7 +1330,14 @@ function Expenses({ data, month, onNew, onDelete }: { data: AppData; month: stri
         <div><h1>Spending</h1><p>Materials bought + other expenses.</p></div>
         <button className="primary-btn" onClick={onNew}>+ Expense</button>
       </div>
-      <div className="month-box"><label>Month</label><input type="month" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} /></div>
+      <div className="month-nav">
+        <button className="month-arrow" aria-label="Previous month" onClick={() => setSelectedMonth((m) => shiftMonth(m, -1))}>‹</button>
+        <div>
+          <span>Month</span>
+          <strong>{monthLabel(selectedMonth)}</strong>
+        </div>
+        <button className="month-arrow" aria-label="Next month" onClick={() => setSelectedMonth((m) => shiftMonth(m, 1))}>›</button>
+      </div>
       <div className="kpi-grid">
         <div className="kpi static"><span className="kpi-label">Material purchases</span><strong>{money(sums.purchases)}</strong><span className="kpi-sub">{purchases.length} purchase(s)</span></div>
         <div className="kpi static"><span className="kpi-label">Other expenses</span><strong>{money(sums.other)}</strong><span className="kpi-sub">{other.length} expense(s)</span></div>
