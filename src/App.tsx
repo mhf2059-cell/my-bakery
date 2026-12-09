@@ -1422,6 +1422,25 @@ function SettingsSheet({
       setMsg('Copy failed.')
     }
   }
+  async function shareJson() {
+    const json = JSON.stringify(data, null, 2)
+    const nav = navigator as Navigator & { canShare?: (data?: ShareData) => boolean }
+    try {
+      const file = new File([json], `bakery-backup-${todayStr()}.json`, { type: 'application/json' })
+      if (nav.canShare?.({ files: [file] })) {
+        await nav.share({ files: [file], title: 'My Bakery backup' })
+      } else if (nav.share) {
+        await nav.share({ title: 'My Bakery backup', text: json })
+      } else {
+        await navigator.clipboard.writeText(json)
+        setMsg('Backup copied. Paste it into WhatsApp or notes.')
+        return
+      }
+      setMsg('Backup shared.')
+    } catch {
+      // The share sheet was cancelled.
+    }
+  }
   function importFile(file: File) {
     const reader = new FileReader()
     reader.onload = () => {
@@ -1439,8 +1458,9 @@ function SettingsSheet({
     <Sheet title="Settings & backup" onClose={onClose} onSave={onClose} saveLabel="Close">
       <div className="settings-block">
         <div className="section-title">Backup</div>
-        <p className="muted">Your data stays on this phone. Export regularly so you do not lose it.</p>
+        <p className="muted">Your data stays on this phone. Use “Share backup” to send a copy to WhatsApp or Files. Do this every week.</p>
         <div className="settings-actions">
+          <button className="chip" onClick={shareJson}>Share backup</button>
           <button className="chip" onClick={exportJson}>Export file</button>
           <button className="chip" onClick={copyJson}>Copy backup</button>
           <button className="chip" onClick={() => fileRef.current?.click()}>Import</button>
